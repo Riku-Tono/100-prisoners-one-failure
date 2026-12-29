@@ -1,8 +1,12 @@
 # The 100 Prisoners Problem with One Allowed Failure
 
-Documentation updated **2026-10-18**, including progress after Round 8. This repository records a research relay involving ChatGPT, Claude, Codex, and Perplexity. It separates mathematical proofs, explicit constructions checked by exhaustive computation, restricted searches, and unresolved optimality questions. The earlier Round 8 release and its 2026-10-13 checks remain historical records.
+[日本語](ja/README.md) · [English results by round](START_HERE.en.md) · [Complete ZIP](zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [Release notes](https://github.com/Riku-Tono/100-prisoners-one-failure/releases/tag/v1.1.0) · [SHA-256](zip/SHA256SUMS.txt)
 
-This is a **complete distribution**: extract the ZIP once; the earlier base and overlay are already included.
+**v1.1.0** adds English accounts of [Rounds 1–5 and 5-1](docs/rounds-1-5.en.md), [Rounds 6–7](docs/rounds-6-7.en.md), [Round 8](docs/round8-update.en.md) and the [follow-up](docs/post-round8-results.en.md). It preserves the original Japanese research files and corrects the distribution checksums. Run the commands below inside the extracted complete ZIP. Numbered notes identify files in that ZIP.
+
+The research record covers work through **2026-10-18**, including progress after Round 8. This repository records a research relay involving ChatGPT, Claude, Codex, and Perplexity. It separates mathematical proofs, explicit constructions checked by exhaustive computation, restricted searches, and unresolved optimality questions. The earlier Round 8 release and its 2026-10-13 checks remain historical records.
+
+The complete ZIP includes the earlier results. For the historical Round 8 snapshot, merge the [Round 8 update](zip/100-prisoners-one-failure_round8_update_v1.1.0.zip) over the [Round 7 base](zip/100-prisoners-one-failure_round7_v1.1.0.zip) from this release.
 
 The central questions are **what changes when zero allowed failures becomes one, why it changes, and which laws hold for general $n=2m$**. Eight-person constructions and exclusions are part of that investigation; their numerical boundary does not by itself settle the 100-person problem.
 
@@ -32,7 +36,7 @@ $$
 \Delta P=\frac{(m-1)!}{(2m)!}.
 $$
 
-For $m=50$, this is $49!/100!\approx6.52\times10^{-96}$. This establishes strict improvement, although the gain is extremely small. See the [archived proof](<results/1巡回追跡法を厳密に超える戦略/Claude版/巡回追跡を超える戦略_整形済み.md>).
+For $m=50$, this is $49!/100!\approx6.52\times10^{-96}$. This establishes strict improvement, although the gain is extremely small. See the archived proof[^file1].
 
 ### Safe cycle packing: Theorem M
 
@@ -58,7 +62,7 @@ P_{\mathrm{CF}}+\frac1{495000}
 \approx0.311829840892.
 $$
 
-This is an **attainable lower bound**, not the optimal probability. Its basis is a general proof, with finite examples used as implementation checks; the 100-person placements were not exhaustively enumerated. See the [proof audit](<results/4ラウンド同じ番号集合で異なる巡回順も安全に詰め込めるか/Cluade/安全な巡回詰め込み構成の証明監査.txt>) and [Round 4 audit log](log/log8.txt). The audit requires an exceptional target to be unopened and different from CF's ordinary next box. The construction satisfies these conditions. Its novelty in the literature has not been established.
+This is an **attainable lower bound**, not the optimal probability. Its basis is a general proof, with finite examples used as implementation checks; the 100-person placements were not exhaustively enumerated. See the proof audit[^file2]. The audit requires an exceptional target to be unopened and different from CF's ordinary next box. The construction satisfies these conditions. Its novelty in the literature has not been established.
 
 ### An anchor strategy that ignores observation order
 
@@ -73,7 +77,7 @@ $$
 
 This is a construction theorem for all $m\ge3$, not an optimality theorem. An anchor harmed on an old winning placement must have its prescribed predecessor outside its own cycle; two anchors cannot suffer such a loss simultaneously. Conversely, rescuing all anchors on a long cycle forces its anchor order to be $T$.
 
-The [general proof](repro/S_T_set_proof_2026_10_09.md) is archived in Japanese. The earlier ordered strategy $S_T$ has the same **group winning set**, but individual successes and box-opening paths need not agree. Historical exhaustive checks gave $294/720$ for six prisoners and $14832/40320$ for eight, with zero lost CF wins. Those set-strategy checks are separate from the Round 7 verification suite.
+The general proof[^file3] is archived in Japanese. The earlier ordered strategy $S_T$ has the same **group winning set**, but individual successes and box-opening paths need not agree. Historical exhaustive checks gave $294/720$ for six prisoners and $14832/40320$ for eight, with zero lost CF wins. Those set-strategy checks are separate from the Round 7 verification suite.
 
 ## Small-instance results and evidence
 
@@ -81,12 +85,12 @@ The table combines historical results, the Round 7 certificate checks, and the f
 
 | Prisoners / boxes per prisoner | CF wins | Constructions | Status |
 | --- | ---: | --- | --- |
-| $4/2$ | $10/24$ | $13/24$; Theorem M gives $11/24$ | An upper-bound proof and audit discussion for $13/24$ are archived. The entire proof was not freshly audited for this release. |
+| $4/2$ | $10/24$ | $13/24$; Theorem M gives $11/24$ | See the [Round 1 enumeration](docs/rounds-1-5.en.md) for an independent finite check of $13/24$. |
 | $6/3$ | $276/720$ | Theorem M: $284/720$; larger anchored design: $288/720$; ordered and set-based anchor strategies: $294/720$ | Historical exhaustive checks over 720 placements. **Optimality of 294 is open.** |
 | $8/4$ | $14736/40320$ | Theorem M: $14916/40320$; set-based anchor strategy: $14832/40320$; fixed-anchor 49 cycles: $15030/40320$; free-omission 51 cycles: $15042/40320$; 52 cycles: $15048/40320$; six-cycle coexistence: $15050/40320$; **three-star construction: $15051/40320$** | 49 is optimal in the fixed-anchor packing family. **52 is optimal for 5-cycle rescue by CF-preserving final-box modifications. Total-win optimality is open.** |
 | $10/5$ | $1285920/3628800$ | Theorem M: $1293984/3628800$; set-based anchor strategy: $1286520/3628800$ | Theorem M's count was exhaustively checked in the earlier audit; it was not rerun for this release. The set-strategy count follows from the general theorem. Optimality is open. |
 
-The archived [four-person upper-bound document](<results/1巡回追跡法を厳密に超える戦略/Claude版/4人囚人問題_上界13-24の証明.docx>) and [six-person strategy code](<results/1巡回追跡法を厳密に超える戦略/Claude版/verify_294.py>) provide the original evidence. Finite enumeration checks a particular implementation; it does not replace a theorem for arbitrary $m$.
+The archived four-person upper-bound document[^file4] and six-person strategy code[^file5] provide the original evidence. Finite enumeration checks a particular implementation; it does not replace a theorem for arbitrary $m$.
 
 ## Rounds 4–8: what changed
 
@@ -94,11 +98,11 @@ The archived [four-person upper-bound document](<results/1巡回追跡法を厳�
 
 The fixed-anchor packing uses length-4 words on seven labels. For each ordered pair of labels there are 15 length-3 words containing it, and each selected length-4 word containing the pair consumes two of them. At most seven selected words contain any given ordered pair. There are 42 ordered pairs and each selected word contains six, so $6N\le42\cdot7$, giving **$N\le49$**. A saved 49-cycle construction attains this bound.
 
-A different family allows the omitted prisoner to vary by cycle. Its historical 51-cycle certificate wins 15,042 placements. Round 7 closes the former 51-versus-52 gap for the 5-cycle objective; it does not turn 49 or 52 into an upper bound over all adaptive strategies. The [Round 4 reproduction suite](repro/round4/round4_cycle_packing/run_checks.py) and the saved baseline [rule table](repro/round4_baseline_n8.json) remain available.
+A different family allows the omitted prisoner to vary by cycle. Its historical 51-cycle certificate wins 15,042 placements. Round 7 closes the former 51-versus-52 gap for the 5-cycle objective; it does not turn 49 or 52 into an upper bound over all adaptive strategies. The Round 4 reproduction suite[^file6] and the saved baseline rule table[^file7] remain available.
 
 ### Round 6: restricted mixed-strategy searches
 
-Starting from the 51-cycle baseline, the saved best strategy actually using an early jump wins **15,030** placements. A different final-box strategy rescues two length-6-cycle placements and wins **15,038**, trading away six length-5-cycle placements. Both preserve all CF wins. These are restricted search results, not optimality bounds; neither exceeded the 15,042 baseline. See the [Round 6 report](repro/round6_mixed_search_report.md), [early-jump certificate](repro/best_explored_mixed_n8.json), and [six-cycle certificate](repro/six_cycle_probe_strategy.json).
+Starting from the 51-cycle baseline, the saved best strategy actually using an early jump wins **15,030** placements. A different final-box strategy rescues two length-6-cycle placements and wins **15,038**, trading away six length-5-cycle placements. Both preserve all CF wins. These are restricted search results, not optimality bounds; neither exceeded the 15,042 baseline. See the Round 6 report[^file8], early-jump certificate[^file9], and six-cycle certificate[^file10].
 
 ### Round 7: 52-cycle construction and structural explanation
 
@@ -120,7 +124,7 @@ The certificates attain this bound. The symmetric construction uses the 35 four-
 
 The earlier 51-cycle solution cannot be extended by adding one cycle while retaining its cycles, even if their omitted prisoners are reassigned: the supplied exact extension program rejected all **2,265 candidates** on rerun. A 52-cycle solution nevertheless exists with the same support family after relabeling. The 51-cycle solution is maximal under that extension operation, rather than maximum.
 
-The archived Round 7 searches starting from 52 cycles did not improve 15,048. Keeping the 208 rules fixed and adding rules only on the two unused words was fully scanned in **867 local cases** across the three constructions, also without improvement. These statements are limited to the inspected search spaces. The [independent audit](repro/round7_52_independent_audit.md) records their exact scope.
+The archived Round 7 searches starting from 52 cycles did not improve 15,048. Keeping the 208 rules fixed and adding rules only on the two unused words was fully scanned in **867 local cases** across the three constructions, also without improvement. These statements are limited to the inspected search spaces. The independent audit[^file11] records their exact scope.
 
 ### Round 8: mixed cycle lengths and 15,051 wins
 
@@ -141,7 +145,7 @@ The 5-cycle upper bound of 52 remains valid, while rescuing additional longer cy
 
 Each star supplies all seven correct final-box windows for its directed 7-cycle. The best saved construction therefore wins **37.328869%** of placements. On **2026-10-13**, the archived independent auditor was rerun: all four constructions passed direct simulation of all 40,320 placements, structural and CSV certificate checks, and package hash checks. The two separately saved JSON files matched the archive. **15,051 is an attainable count; total-win optimality remains unproved.**
 
-The [three-star certificate](<results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/best15051_three_stars_n8.json>), [six-cycle certificate](<results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/best15050_six_cycle_n8.json>), [complete four-construction archive](<results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/round8_claude_2026-10-12.zip>), and [independent audit report](<results/8ラウンド5・6・7巡回の共存条件と競合不等式/Codex/round8_independent_audit.txt>) specify the strategies and their checks. See [log13](log/log13.txt) for the research record.
+The three-star certificate[^file12], six-cycle certificate[^file13], complete four-construction archive[^file14], and independent audit report[^file15] specify the strategies and their checks.
 
 **Proofs and local enumeration.** Within this family, $R_5=52$ implies $R_6\le1$. The saved audit independently enumerated 255,879 local rule tables and checked the uniqueness argument behind this bound. If $M$ is the number of rules, $F_5$ counts rescued 5-cycles having all five correct rules, and $E$ counts rules outside rescued 5-cycles, the additional coexistence inequalities are
 
@@ -151,9 +155,9 @@ $$
 
 In particular, $R_5=52$ and $R_6\ge1$ force $E=2$, $F_5=0$, $M=210$, and $R_6=1$. For 7-cycles receiving at least six correct windows from 5-cycle blocks, the local classification has **28 partial-star patterns and one full-star pattern**, checked over $6^7=279936$ assignments. These are local block patterns, not 29 different rescued cycles; when extra rules supply windows, their contributions must be retained.
 
-**Completed finite analysis of coexistence.** Under $R_5=52,R_6=1$, every rescued 7-cycle avoids the two external rules, contains the six labels of the rescued 6-cycle, and uses the same seventh label. Exchanging labels 7 and 8 reduces the local candidate list from 936 to **468**, without fixing the support family of the complete rule table. The resulting 7,638 local witnesses give **60,481 pairwise conflict inequalities**. Exact clique enumeration gives a maximum of 11, hence the conditional bound $R_7\le11$. A clique records pairwise local compatibility; it does **not** construct a strategy rescuing 11 cycles or complete a common 52-block design. The saved independent audit reproduced the candidate sets, graph, and bound; [log14](log/log14.txt) records that audit.
+**Completed finite analysis of coexistence.** Under $R_5=52,R_6=1$, every rescued 7-cycle avoids the two external rules, contains the six labels of the rescued 6-cycle, and uses the same seventh label. Exchanging labels 7 and 8 reduces the local candidate list from 936 to **468**, without fixing the support family of the complete rule table. The resulting 7,638 local witnesses give **60,481 pairwise conflict inequalities**. Exact clique enumeration gives a maximum of 11, hence the conditional bound $R_7\le11$. A clique records pairwise local compatibility; it does **not** construct a strategy rescuing 11 cycles or complete a common 52-block design. The saved independent audit reproduced the candidate sets, graph, and bound.
 
-A separate [order-5 symmetric certificate](<results/8人囚人問題の混合長巡回救済/Astra/order5_symmetric_210rules_n8.json>) uses 210 rules and wins 15,048 placements with no CF loss. It disproves an unconditional extension of the 208-rule “symmetry group is a 2-group” conclusion to 210 rules. For the specific **order-5 invariant, $R_5=52$, at-most-210-rule branch**, the saved finite analysis and independent audit completed **6,432 branches with zero `UNKNOWN`**, giving $R_7=0$. This conclusion does not exclude asymmetric strategies. The [research report](<results/8人囚人問題の混合長巡回救済/Astra/round8_research_report_ja.txt>) and [machine-readable summary](<results/8人囚人問題の混合長巡回救済/Astra/research_summary.json>) explain these scoped results.
+A separate order-5 symmetric certificate[^file16] uses 210 rules and wins 15,048 placements with no CF loss. It disproves an unconditional extension of the 208-rule “symmetry group is a 2-group” conclusion to 210 rules. For the specific **order-5 invariant, $R_5=52$, at-most-210-rule branch**, the saved finite analysis and independent audit completed **6,432 branches with zero `UNKNOWN`**, giving $R_7=0$. This conclusion does not exclude asymmetric strategies. The research report[^file17] and machine-readable summary[^file18] explain these scoped results.
 
 **Search status at the end of Round 8.** The six saved general CP-SAT runs ended `UNKNOWN`. The two immediate routes to 15,052 wins were $R_5=52,R_6=1,R_7\ge2$ and $R_5=52,R_6=0,R_7\ge4$. Trades with $R_5\le51$ were unresolved as well. Those `UNKNOWN` runs are not exclusion evidence. Later progress closes specified nonstar branches below; it does not settle the overall questions. The local enumeration, clique and symmetry results above are archived Round 8 results, distinct from the post-Round-8 checks.
 
@@ -185,7 +189,7 @@ The lower construction adds **0.0002020202 percentage points**; the restricted u
 
 ### Eight-person constructions and exclusions
 
-Saved rule tables exhibit different ways to attain the same score. The new mixed-length table reaches **15,051** with $(R_5,R_6,R_7)=(52,1,1)$, while the earlier baseline has $(52,0,3)$. The [direct simulation record](verification/post-round8/certificates.json) checks the following tables on all 40,320 placements, with zero lost CF wins:
+Saved rule tables exhibit different ways to attain the same score. The new mixed-length table reaches **15,051** with $(R_5,R_6,R_7)=(52,1,1)$, while the earlier baseline has $(52,0,3)$. The direct simulation record[^file19] checks the following tables on all 40,320 placements, with zero lost CF wins:
 
 | Saved table | Rules | $R_5$ | $R_6$ | $R_7$ | Wins |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -214,34 +218,34 @@ Claude Desktop's independent **`AUDIT_PASS` applies to the standard three-flip r
 
 The source map replaces missing continuous conversation logs with file provenance, saved results, and explicit reproduction limits. It also identifies the two [shared conversations](https://chatgpt.com/share/6ad4a125-8c20-83ee-b87e-ca6419d91922) [provided by the author](https://chatgpt.com/share/6ad4a13c-792c-83ec-813c-ee3d16c21a9a); they are context, not executable certificates.
 
-From the repository root:
+From the extracted project root:
 
 ```powershell
 python -X utf8 repro/check_integrity.py
 python -X utf8 repro/run_post_round8_verification.py
 ```
 
-See the [post-Round-8 reproduction guide](docs/post-round8-reproduction.md) and [fresh check record](verification/post-round8/current_checks.json). The quick checks verify saved constructions, general-law implementation checks, and archived evidence consistency. Heavy enumeration and solver reruns have separate dependencies and commands; the quick runner does not repeat every historical exclusion.
+See the [post-Round-8 reproduction guide](docs/post-round8-reproduction.md) and fresh check record[^file20]. The quick checks verify saved constructions, general-law implementation checks, and archived evidence consistency. Heavy enumeration and solver reruns have separate dependencies and commands; the quick runner does not repeat every historical exclusion.
 
 ## Reproduce the saved constructions
 
-From the repository root, run Python 3 with its standard library:
+From the extracted project root, run Python 3 with its standard library:
 
 ```powershell
 python -X utf8 repro/run_verification.py
 ```
 
-The **2026-10-12 Round 7 release** passed all **13 tasks**. The runner checks the Round 4 suite, independently audits the three Round 7 certificates, simulates each 52-cycle construction with two implementations, checks selected Round 6/7 strategies, scans the 867 local cases, and reruns the 51-cycle extension test. See [Round 7 check results](verification/current_checks.json) and the [reproduction guide](docs/reproduction.md). It verifies saved constructions; it does not rerun the heuristic or CP-SAT searches.
+The **2026-10-12 Round 7 release** passed all **13 tasks**. The runner checks the Round 4 suite, independently audits the three Round 7 certificates, simulates each 52-cycle construction with two implementations, checks selected Round 6/7 strategies, scans the 867 local cases, and reruns the 51-cycle extension test. See Round 7 check results[^file21] and the [reproduction guide](docs/reproduction.md). It verifies saved constructions; it does not rerun the heuristic or CP-SAT searches.
 
-The three primary Round 7 strategies are [symmetric](repro/best52_costar_Z4_n8.json), [split unused words](repro/best52_costar_splitY_n8.json), and [weighted threshold family](repro/best52_threshold_n8.json). A JSON rule `[i, history, target]` means that prisoner `i`, after seeing that exact ordered history, opens box `target` next. Their `mixed-n8-v1` schema also permits earlier jumps; **these three certificates contain no early rules**, only 208 histories of length three for the fourth box. The English supplement specifies precedence, stopping, and fallback behavior.
+The three primary Round 7 strategies are symmetric[^file22], split unused words[^file23], and weighted threshold family[^file24]. A JSON rule `[i, history, target]` means that prisoner `i`, after seeing that exact ordered history, opens box `target` next. Their `mixed-n8-v1` schema also permits earlier jumps; **these three certificates contain no early rules**, only 208 histories of length three for the fourth box. The English supplement specifies precedence, stopping, and fallback behavior.
 
-The **2026-10-13 Round 8 recheck** is separate from that 13-task Round 7 runner. From the repository root, audit the four archived Round 8 constructions with Python's standard library:
+The **2026-10-13 Round 8 recheck** is separate from that 13-task Round 7 runner. From the extracted project root, audit the four archived Round 8 constructions with Python's standard library:
 
 ```powershell
 python -X utf8 "results/8ラウンド5・6・7巡回の共存条件と競合不等式/Codex/audit_round8_independent.py" "results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/round8_claude_2026-10-12.zip" --output round8_certificate_audit.json
 ```
 
-The [auditor](<results/8ラウンド5・6・7巡回の共存条件と競合不等式/Codex/audit_round8_independent.py>) reads certificate data from the ZIP without executing its scripts. It checks package hashes, raw rule tables, CSV/cycle certificates, and all 40,320 placements for each construction. The resulting JSON should report `status: PASS`, counts 15,049 / 15,050 / 15,050 / 15,051, and zero lost CF wins. It does not rerun the clique, order-5 branch enumeration, or CP-SAT searches.
+The auditor[^file25] reads certificate data from the ZIP without executing its scripts. It checks package hashes, raw rule tables, CSV/cycle certificates, and all 40,320 placements for each construction. The resulting JSON should report `status: PASS`, counts 15,049 / 15,050 / 15,050 / 15,051, and zero lost CF wins. It does not rerun the clique, order-5 branch enumeration, or CP-SAT searches.
 
 ## Open questions and limits
 
@@ -256,23 +260,55 @@ The [auditor](<results/8ラウンド5・6・7巡回の共存条件と競合不�
 
 Related literature includes [Curtin and Warshauer, *The Locker Puzzle*](https://www.cl.cam.ac.uk/~gw104/Locker_Puzzle.pdf), which treats the classical all-success objective, and [Lodato, Shekatkar, and Wong, *On partial information retrieval: the unconstrained 100 prisoner problem*](https://arxiv.org/abs/2012.13484), which studies success thresholds. These references provide context; they are not cited as proofs of optimality or novelty for the constructions in this repository.
 
-`repro/` contains runnable code and machine-readable certificates; `verification/` contains the current transcripts and results. `results/` preserves source reports and historical artifacts, many in Japanese. `log/` preserves the research conversations. The English README, proof supplement, and reproduction guide provide an entry point without requiring translations of every conversation.
+See the [English results by round](START_HERE.en.md) for the archived reports, verification commands and limits of each claim. The original research documents are preserved under `results/` and `repro/`. Historical conversation logs are outside this distribution.
 
-| Record | Subject |
-| --- | --- |
-| [log1](log/log1.txt) | From the classical puzzle to the one-failure variant; includes claims corrected later. |
-| [log2](log/log2.txt), [log3](log/log3.txt) | Four-person $13/24$ construction, upper bound, and audit. |
-| [log4](log/log4-99人.txt) | Single-cycle improvement for the 100-person setting. |
-| [log5](log/log5-Perplexity.txt), [log6](log/log6-Claude.txt) | Literature investigation, six-person strategies, and general constructions. |
-| [log7](log/log7違い.txt) | Different strategy mechanisms and losses from unsafe combinations. |
-| [log8](log/log8.txt) | Round 4 packing, Theorem M, and proof corrections. |
-| [log9](log/log9.txt) | Analysis of the 294 strategy and the ordered anchor theorem. |
-| [log10](log/log10.txt) | Set-based anchor conjecture and mixed-strategy research direction; the later general proof is linked above. |
-| [log11](log/log11.txt) | Round 6 mixed-strategy exploration for eight prisoners. |
-| [log12](log/log12.txt) | Round 7: 52 cycles, structural analysis, independent audit, and the initial Round 8 research plan. |
-| [log13](log/log13.txt) | Round 8: 15,049–15,051 constructions, six-cycle coexistence, partial stars, and independent audit. |
-| [log14](log/log14.txt) | Round 8: free-support reduction to 468 candidates, conditional $R_7\le11$, order-5 symmetry branch, and independent audit; general searches remain `UNKNOWN`. |
 
-Statements such as “optimal,” “upper bound,” or “unproved” in historical conversations describe their state at the time. Use the scoped conclusions above and the current verification records when citing the repository's present results.
+[^file1]: `results/1巡回追跡法を厳密に超える戦略/Claude版/巡回追跡を超える戦略_整形済み.md`
 
-The 2026-10-13 incremental package also reruns the saved local and symmetric finite analyses with `python -X utf8 repro/run_round8_verification.py`. Its eight tasks and fresh results are documented in the [Round 8 update guide](docs/round8-update.md) and [check record](verification/round8/current_checks.json). The historical Round 7 record remains separate.
+[^file2]: `results/4ラウンド同じ番号集合で異なる巡回順も安全に詰め込めるか/Cluade/安全な巡回詰め込み構成の証明監査.txt`
+
+[^file3]: `repro/S_T_set_proof_2026_10_09.md`
+
+[^file4]: `results/1巡回追跡法を厳密に超える戦略/Claude版/4人囚人問題_上界13-24の証明.docx`
+
+[^file5]: `results/1巡回追跡法を厳密に超える戦略/Claude版/verify_294.py`
+
+[^file6]: `repro/round4/round4_cycle_packing/run_checks.py`
+
+[^file7]: `repro/round4_baseline_n8.json`
+
+[^file8]: `repro/round6_mixed_search_report.md`
+
+[^file9]: `repro/best_explored_mixed_n8.json`
+
+[^file10]: `repro/six_cycle_probe_strategy.json`
+
+[^file11]: `repro/round7_52_independent_audit.md`
+
+[^file12]: `results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/best15051_three_stars_n8.json`
+
+[^file13]: `results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/best15050_six_cycle_n8.json`
+
+[^file14]: `results/8ラウンド5・6・7巡回の共存条件と競合不等式/Claude/2/round8_claude_2026-10-12.zip`
+
+[^file15]: `results/8ラウンド5・6・7巡回の共存条件と競合不等式/Codex/round8_independent_audit.txt`
+
+[^file16]: `results/8人囚人問題の混合長巡回救済/Astra/order5_symmetric_210rules_n8.json`
+
+[^file17]: `results/8人囚人問題の混合長巡回救済/Astra/round8_research_report_ja.txt`
+
+[^file18]: `results/8人囚人問題の混合長巡回救済/Astra/research_summary.json`
+
+[^file19]: `verification/post-round8/certificates.json`
+
+[^file20]: `verification/post-round8/current_checks.json`
+
+[^file21]: `verification/current_checks.json`
+
+[^file22]: `repro/best52_costar_Z4_n8.json`
+
+[^file23]: `repro/best52_costar_splitY_n8.json`
+
+[^file24]: `repro/best52_threshold_n8.json`
+
+[^file25]: `results/8ラウンド5・6・7巡回の共存条件と競合不等式/Codex/audit_round8_independent.py`
