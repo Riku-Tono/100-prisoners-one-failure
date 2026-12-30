@@ -1,0 +1,27 @@
+PASS: 584 words, 2920 distinct outputs, 104 uncovered.
+PASS: 576 fixed -> exactly 24 options in 8 conflicting triples. Best total 584.
+PASS: N >= 585, weight sum 207818280, overlap with base <= 573, remove at least 3 of the 576 base words.
+PASS: N >= 600, weight sum 216887928, overlap with base <= 534, remove at least 42 of the 576 base words.
+rules=2920 placements=3628800 CF=1285920 modified=1299936 gained=14016 lost=0 neither=2328864
+Controls OK | incidences [3024, 1344, 504, 144] | L=24 passes | code 336 covers 1680
+size  leave  profiles  local_matrices  survivors
+ 604      4         1               0          0
+ 603      9         5               0          0
+ 602     14        15               0          0
+ 601     19        41            2060          0
+PASS | 336 <= maximum code size <= 600 | fixed common anchor only
+subgroups8 = 36 subgroups3 = 2800 generated24 = 120
+classes = 3
+involutions = 7 leaves = 2 rows = 544
+  leave = 29 nodes = 63897 exact_cover = False
+  leave = 40 nodes = 63913 exact_cover = False
+involutions = 1 leaves = 0 rows = 540
+involutions = 9 leaves = 2 rows = 546
+  leave = 78 nodes = 110193 exact_cover = False
+  leave = 89 nodes = 110683 exact_cover = False
+subgroups8 = 36 subgroups3 = 2800 generated24 = 120
+involutions 7 defective 86 allow_nine 6 leaves 13 nodes 123618 surviving_cores 0
+involutions 1 defective 90 allow_nine 6 leaves 0 nodes 0 surviving_cores 0
+involutions 9 defective 84 allow_nine 4 leaves 9 nodes 253758 surviving_cores 0
+s=(01) cols=300 rows=1112 nodes=387 exact_cover=NO
+s=(01)(23) cols=300 rows=1160 nodes=12195472 exact_cover=NO

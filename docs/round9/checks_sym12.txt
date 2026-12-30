@@ -1,0 +1,19 @@
+Sylow candidates 44 2800 groups 264
+conjugates 15120
+id 0 order2 7 symorbits [2, 6, 1] rows 1127 supports 17
+residue 0 integral quota 0
+conjugates 15120
+id 1 order2 7 symorbits [2, 6, 1] rows 1149 supports 18
+residue 0 integral quota 0
+conjugates 30240
+id 2 order2 7 symorbits [3, 6] rows 1217 supports 16
+residue 0 integral quota 0
+conjugates 7560
+id 3 order2 3 symorbits [4, 4, 1] rows 1100 supports 16
+residue 6 integral quota 6
+id 3 order2 3 symorbits [4, 4, 1] rows 1100 supports 16
+residue 6 integral quota 6
+t=7 left=60 right=60 joined=70960 cumulative_residuals=4323 exact_cover_nodes=176214
+t=5 left=7328 right=7328 joined=192824 cumulative_residuals=25887 exact_cover_nodes=1139404
+t=6 left=71644 right=71644 joined=2239768 cumulative_residuals=225602 exact_cover_nodes=9515513
+total=2503552 residual_classes=225602 exact_cover_cases=1353612 solutions=0

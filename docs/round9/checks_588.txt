@@ -1,0 +1,11 @@
+588 words from 23*24 + 3*12. Distinct deletions 2940. Uncovered 84.
+Symbol counts 330 321 330 321 330 321 330 321 336
+Automorphisms 12 pure, 12 combined with reversal.
+Other words grouped by number of conflicting codewords [(2, 48), (3, 432), (4, 3444), (5, 10608)]
+PASS
+588 words, 2940 distinct deletions. Changed 36 + 4 words.
+Preserving operations among 725760: [('012345678', 0)]
+Conflicting codewords per external word: [(2, 44), (3, 440), (4, 3440), (5, 10608)]
+PASS
+words_588.txt rules=2940 placements=3628800 CF=1285920 modified=1300032 gained=14112 lost=0 neither=2328768
+words_588_asymmetric.txt rules=2940 placements=3628800 CF=1285920 modified=1300032 gained=14112 lost=0 neither=2328768

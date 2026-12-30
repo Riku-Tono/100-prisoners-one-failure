@@ -1,10 +1,24 @@
-# v1.1.0 の使い方
+# 結果の読み方と検証手順
 
-[研究概要（英語）](README.md) · [研究概要（日本語）](ja/README.md) · [完全版ZIP](zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [SHA-256](zip/SHA256SUMS.txt)
+[日本語の研究概要](ja/README.md) · [English](START_HERE.en.md) · [ZIPのSHA-256](zip/SHA256SUMS.txt)
 
-v1.1.0 の検証コマンドは完全版ZIPを展開して実行します。日本語原資料を残し、各ラウンドの英語解説を加えました。
+## 第9ラウンド〜9-5　10人・各5箱
 
-完全版だけを展開してください。第7ラウンド版や第8ラウンド差分を重ねる必要はありません。
+[日本語の解説](docs/round9.ja.md) · [対称版588語](docs/round9/words_588.txt) · [非対称版588語](docs/round9/words_588_asymmetric.txt) · [10,687分岐の判定表](docs/round9/status.tsv)
+
+両構成とも全3,628,800配置のうち1,300,032勝。共通アンカー方式での最大語数は588語以上600語以下です。位数8の対称性を持つ592語は未解決です。
+
+[Round 9 ZIP](zip/100-prisoners-one-failure_round9_2026-12-30.zip)だけを展開し、`round9` フォルダーで次のコマンドを実行します。Python 3.10以上の標準ライブラリを使います。
+
+~~~sh
+python -X utf8 -B check.py
+~~~
+
+`FILE HASHES PASS` と `588 <= M <= 600` が表示されます。判定表は一時フォルダーで再生成し、全行を原本と照合します。全配置の再検証には[別途C++17を使います](docs/round9.ja.md#検証方法)。全探索や中断した探索の再開手順はZIPの `README.md` から参照できます。
+
+## 第8ラウンドとその後の進展　2026年10月18日まで
+
+[v1.1.0 完全版ZIP](zip/100-prisoners-one-failure_complete_v1.1.0.zip) はRound 9とは別の場所に展開します。第7ラウンド版や第8ラウンド差分を重ねる必要はありません。
 
 [各ラウンドの成果と検証コマンドを英語で読む](START_HERE.en.md) · [日本語の研究概要を読む](ja/README.md)
 
