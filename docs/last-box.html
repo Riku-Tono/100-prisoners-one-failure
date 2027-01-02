@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>最後の1箱 · The last box</title>
+<style>
+#last-box-8 {
+  --ink: var(--foreground);
+  --edge: color-mix(in srgb,var(--ink) 53%,var(--background));
+  --paper: var(--background);
+  --side: color-mix(in srgb,var(--ink) 9%,var(--paper));
+  --normal: color-mix(in srgb,var(--viz-series-1) 73%,var(--ink));
+  --new: color-mix(in srgb,var(--viz-series-2) 67%,var(--ink));
+  --pass: color-mix(in srgb,var(--green) 67%,var(--ink));
+  --miss: color-mix(in srgb,var(--red) 70%,var(--ink));
+  container-type: inline-size;
+  padding-block: 3px 7px;
+}
+#last-box-8 .lb-head {display:grid; gap:4px; padding-right:76px; text-wrap:balance}
+#last-box-8 .lb-head span {display:inline-block}
+#lb-route {display:block; width:100%; margin:8px 0 12px; overflow:visible}
+#lb-route path, #lb-route rect {stroke-linejoin:round; stroke-linecap:round}
+#lb-route text {font-family:inherit; text-anchor:middle}
+#last-box-8 .lb-detail {margin-block:9px 14px}
+#last-box-8 .lb-result {margin-top:13px; display:grid; gap:12px}
+#last-box-8 .lb-key, #lb-a, #lb-b {
+  display:grid; align-items:center; grid-template-columns:minmax(137px,1fr) minmax(190px,2.1fr) minmax(77px,0.7fr); gap:14px;
+}
+#last-box-8 .lb-key span:last-child, #last-box-8 .lb-score {text-align:right}
+#last-box-8 .lb-deal {display:flex; align-items:center; gap:10px; font-size:var(--font-size-base); white-space:nowrap}
+#last-box-8 .lb-deal b {font-weight:500}
+#last-box-8 .lb-slip {font-size:13px}
+#last-box-8 .lb-people {display:grid; grid-template-columns:repeat(8,1fr); gap:5px}
+#last-box-8 .lb-person {display:flex; align-items:center; justify-content:center; gap:2px; border-radius:6px; padding:6px 0; color:var(--status); background:color-mix(in srgb,var(--status) 9%,var(--paper)); font-weight:500}
+#last-box-8 .lb-person svg {height:13px; width:13px}
+#last-box-8 .lb-score {font-weight:500; white-space:nowrap; color:var(--status)}
+#last-box-8 .ok {--status:var(--pass)}
+#last-box-8 .no {--status:var(--miss)}
+@container (max-width:580px) {
+  #last-box-8 .lb-key {display:none}
+  #lb-a, #lb-b {grid-template-columns:1fr auto; gap:6px}
+  #last-box-8 .lb-people {grid-column:1/-1; grid-row:2}
+  #last-box-8 .lb-result {gap:15px}
+}
+@container (max-width:360px) {
+  #last-box-8 .lb-head {padding-right:38px}
+  #last-box-8 .lb-people {gap:3px}
+}
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--foreground:#162f40;--background:#fff;--viz-series-1:#2159ad;--viz-series-2:#007f65;--green:#007857;--red:#b84230;--soft:#f1f5f7;--line:#d5e0e5;--font-size-base:16px;--muted:#455e70}
+@media(prefers-color-scheme:dark){:root{--foreground:#ecf3f9;--background:#111c26;--viz-series-1:#85b7ff;--viz-series-2:#5ddab7;--green:#6fe6bb;--red:#ff927d;--soft:#1e2c38;--line:#354b58;--muted:#b1c7d4}}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:system-ui,"Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums;line-height:1.65}
+main{max-width:936px;margin:auto;padding:clamp(14px,4.6vw,44px) clamp(12px,4vw,40px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--viz-series-2);font-size:13px;letter-spacing:.06em;font-weight:700}
+button,summary{cursor:pointer;font:inherit}
+button{color:inherit;background:transparent;border:1px solid var(--line);border-radius:26px;padding:8px 16px;min-height:44px;line-height:1.35}
+button:hover,summary:hover{background:var(--soft)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--viz-series-1);outline-offset:3px}
+#lang{padding:6px 14px;color:var(--foreground);font-size:14px}
+h1{font-size:clamp(21px,3.5vw,32px);line-height:1.38;margin:10px 0 6px;letter-spacing:.015em}
+p{margin:0}
+hr{border:none;border-top:1px solid var(--line)}
+.text-small{font-size:15px;color:var(--muted)}
+main #last-box-8 .lb-head{padding:0}
+main h1 span{display:inline-block}
+.viz-controls{display:flex;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.btn[aria-pressed=true]{background:var(--active);border-color:var(--active);color:var(--paper);box-shadow:0 3px 0 color-mix(in srgb,var(--active) 24%,transparent)}
+#lb-caption{color:var(--active);font-weight:600}
+main #last-box-8 .lb-key,main #lb-a,main #lb-b{grid-template-columns:minmax(165px,1.2fr) minmax(230px,2fr) minmax(94px,.7fr)}
+.lb-key{font-size:13px}
+main #last-box-8 .lb-score,main #last-box-8 .lb-deal b{font-weight:700}
+#why{margin:18px 0;font-size:15px}
+details{border-top:1px solid var(--line);font-size:14px}
+summary{padding:12px 0;color:var(--viz-series-1);font-weight:650}
+table{border-collapse:collapse;width:100%;text-align:right;margin-bottom:12px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr.picked{background:var(--soft);color:var(--active);font-weight:bold}
+#sumtext{margin:6px 0 14px}
+footer{font-size:13px;margin-top:10px;color:var(--muted);overflow-wrap:anywhere}
+code{font:inherit;font-family:ui-monospace,monospace}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container(max-width:580px){main #lb-a,main #lb-b{grid-template-columns:1fr auto;gap:6px}}
+@media(max-width:640px){.viz-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.btn{border-radius:12px;padding:7px 4px;font-size:14px}.text-small{font-size:14px}.lb-person{font-size:14px}td,th{padding:5px 3px}}
+@media(max-width:360px){.btn{font-size:13px}main #last-box-8 .lb-deal{gap:4px}main #last-box-8 .lb-person svg{width:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><span id="kicker"></span><button id="lang" type="button">English</button></header>
+<div id="last-box-8" lang="ja">
+  <div class="lb-head">
+    <h1>1番のあなたが、最後に開ける箱は？</h1>
+    <div class="text-small"><span>探す札は「1」</span>　<span>各自4箱まで</span>　<span>8人中7人以上で勝ち</span></div>
+  </div>
+  <svg id="lb-route" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="viz-controls" role="group" aria-label="チームの作戦">
+    <button class="btn" type="button" aria-pressed="true" data-plan="0">通常の箱4</button>
+    <button class="btn" type="button" aria-pressed="false" data-plan="1">1番だけ箱7</button>
+    <button class="btn" type="button" aria-pressed="false" data-plan="2">全員で新戦略</button>
+  </div>
+  <div class="lb-detail text-small" id="lb-caption"></div>
+  <hr>
+  <div class="lb-result tabular-nums" aria-live="polite" aria-atomic="true">
+    <div class="lb-key text-small" aria-hidden="true">
+      <span>箱4と箱7の中身</span>
+      <span>1番から8番までの成否</span>
+      <span>チーム</span>
+    </div>
+    <div id="lb-a"></div>
+    <div id="lb-b"></div>
+    <div class="sr-only" id="lb-verbal"></div>
+  </div>
+</div>
+
+<p id="why"></p>
+<details id="more">
+<summary id="toggle"></summary>
+<div id="numbers"></div>
+<p id="sumtext"></p>
+</details>
+<footer><span id="source"></span> <code>best15051_three_stars_n8.json</code></footer>
+<noscript>配置Aでは3人から7人、配置Bでは8人から7人が成功します。 Enable JavaScript to compare strategies.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),root=$('last-box-8'),route=$('lb-route');
+const buttons=Array.from(document.querySelectorAll('[data-plan]'));
+const deals=[[0,2,3,4,7,5,6,1,8],[0,2,3,4,1,5,6,7,8]];
+// Key = player and three observations, value = fourth box.
+const exceptions={"1234":7,"1236":7,"1256":7,"1265":3,"1274":3,"1275":3,"1326":4,"1346":2,"1356":4,"1357":4,"1376":5,"1437":6,"1456":7,"1465":3,"1472":3,"1523":7,"1532":4,"1543":2,"1563":2,"1573":6,"1625":4,"1642":7,"1643":5,"1654":7,"1673":4,"1675":2,"1726":4,"1732":5,"1745":2,"1762":3,"2134":6,"2135":7,"2154":3,"2156":3,"2167":5,"2174":5,"2314":7,"2345":1,"2347":1,"2365":4,"2367":1,"2415":3,"2436":7,"2476":3,"2514":7,"2537":4,"2541":6,"2567":1,"2615":4,"2635":7,"2641":7,"2645":7,"2653":1,"2673":4,"2716":3,"2743":1,"2746":1,"2753":1,"2756":4,"3126":5,"3127":5,"3146":5,"3147":2,"3176":2,"3247":6,"3251":7,"3264":1,"3271":6,"3416":7,"3426":7,"3451":2,"3456":2,"3471":2,"3516":4,"3524":7,"3564":1,"3572":1,"3574":1,"3615":7,"3625":7,"3647":5,"3654":2,"3671":2,"3715":2,"3742":5,"3746":5,"3754":6,"4132":6,"4135":6,"4153":2,"4162":5,"4167":3,"4172":6,"4236":5,"4253":7,"4261":5,"4267":3,"4271":6,"4275":6,"4312":7,"4321":5,"4351":6,"4367":2,"4376":1,"4512":3,"4521":7,"4562":3,"4567":3,"4572":6,"4612":7,"4621":3,"4652":7,"4653":7,"4712":3,"4725":1,"4735":2,"4753":6,"4763":2,"5123":4,"5137":6,"5147":2,"5164":3,"5173":2,"5216":7,"5217":4,"5237":1,"5247":3,"5274":6,"5312":6,"5314":6,"5324":1,"5364":7,"5374":6,"5423":6,"5426":1,"5432":1,"5463":7,"5471":6,"5623":4,"5632":1,"5641":3,"5642":7,"5671":4,"5673":4,"5721":3,"5726":3,"5736":2,"5741":3,"6127":4,"6143":7,"6154":2,"6157":3,"6213":4,"6231":7,"6234":5,"6254":1,"6257":3,"6321":5,"6324":7,"6327":1,"6357":2,"6375":4,"6413":2,"6417":2,"6427":1,"6457":2,"6513":7,"6527":4,"6531":4,"6537":4,"6547":1,"6712":5,"6714":5,"6724":3,"6734":5,"6752":1,"7123":6,"7125":6,"7145":6,"7152":3,"7163":2,"7164":2,"7165":4,"7213":5,"7231":4,"7243":6,"7251":4,"7263":5,"7264":5,"7325":1,"7341":6,"7342":6,"7345":6,"7352":4,"7361":5,"7362":5,"7413":5,"7425":3,"7431":2,"7461":2,"7465":2,"7531":2,"7536":4,"7546":3,"7564":2,"7614":3,"7623":1,"7651":3};
+let plan=0,en=location.hash==='#en',totals;
+const msg=(ja,eng)=>en?eng:ja;
+const boxlabel=n=>msg('箱','Box ')+n;
+const names=()=>msg(['通常の箱4','1番だけ箱7','全員で新戦略'],['Follow to box 4','Only #1 switches','Use all rules']);
+function outcome(deal,p,mode){
+  let box=p,key=p;
+  for(let k=1;k<=4;k++){
+    if(k===4 && (mode===2 || (mode===1 && key===1234))) box=exceptions[key]??box;
+    const seen=deal[box];
+    if(seen===p)return true;
+    key=key*10+seen;
+    box=seen;
+  }
+  return false;
+}
+function draw() {
+    const w=Math.floor(route.getBoundingClientRect().width);
+    if(!w) return;
+    const small=w<440;
+    const h=small?142:156, cy=h/2;
+    const s=Math.min(1.05,(w-12)/445);
+    const xs=(w<360?[.09,.30,.51,.84]:[.09,.32,.55,.842]).map(x=>Math.round(w*x));
+    xs[3]=Math.min(xs[3],w-32*s-(en?51:40));
+    const base='var(--edge)', ink='var(--ink)', paper='var(--paper)', shade='var(--side)';
+    const hue=plan===0?'var(--normal)':'var(--new)';
+    const mark=(x,y,value,c,size=14,weight=500)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'">'+value+'</text>';
+    const arrow=(d,x,y,c,thick,dash='')=>'<path d="'+d+' M'+(x-5)+' '+(y-4)+'l5 4 -5 4" fill="none" stroke="'+c+'" stroke-width="'+thick+'" stroke-dasharray="'+dash+'"/>';
+    function opened(x,num) {
+      const y=cy-1;
+      const tint='color-mix(in srgb,var(--viz-series-1) 12%,var(--paper))';
+      return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+base+'" stroke-width="1.1">'+
+        '<path d="M-34 -10 L-20 -22 H34 V15 L20 27 H-34Z" fill="'+shade+'"/>'+
+        '<path d="M-34 -10 H20 L34 -22 H-20Z" fill="color-mix(in srgb,var(--ink) 16%,var(--paper))"/>'+
+        '<rect x="-20" y="-47" width="40" height="48" rx="4" fill="'+tint+'" stroke="var(--normal)"/>'+
+        '<path d="M-15 -41H-9 M9 -41H15" stroke="var(--normal)"/>'+
+        '<g stroke="none">'+mark(0,-18,num+1,'var(--normal)',24,600)+'</g>'+
+        '<path d="M-34 -10H20V27H-34Z" fill="'+paper+'"/>'+
+        '<path d="M20 -10L34 -22V15L20 27Z" fill="'+shade+'"/>'+
+        '<rect x="-18" y="1" width="22" height="5" rx="2" fill="'+shade+'"/>'+
+        '</g>'+mark(x,y+27*s+19,boxlabel(num),ink);
+    }
+    function closed(x,y,num,active) {
+      const edge=active?hue:base;
+      const tint=active?'color-mix(in srgb,'+hue+' 12%,var(--paper))':paper;
+      return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+edge+'" stroke-width="'+(active?1.8:1)+'">'+
+        '<path d="M-31 -9H19V22H-31Z" fill="'+tint+'"/>'+
+        '<path d="M19 -9L31 -20V11L19 22Z" fill="'+shade+'"/>'+
+        '<path d="M-33 -12L-20 -24H33V-16L20 -4H-33Z" fill="'+shade+'"/>'+
+        '<path d="M-33 -12H20L33 -24H-20Z" fill="'+tint+'"/>'+
+        '<path d="M20 -12V-4" fill="none"/>'+
+        '<g stroke="none">'+mark(-6,16,'?',active?hue:ink,20)+'</g></g>'+
+        mark(x+32*s+(en?26:20),y+5,boxlabel(num),active?hue:ink,14,active?650:400);
+    }
+    let svg='';
+    for(let i=0;i<3;i++) {
+      svg+=opened(xs[i],i+1);
+      if(i>0) {
+        const a=xs[i-1]+34*s+(small?5:8), b=xs[i]-34*s-(small?5:8);
+        svg+=arrow('M'+a+' '+cy+' H'+b,b,cy,base,1.5);
+      }
+    }
+    for(const n of [4,7]) {
+      const y=cy+(n===4?-1:1)*(small?34:38);
+      const active=(n===4)===(plan===0);
+      const a=xs[2]+34*s+8,b=xs[3]-34*s-9;
+      const mid=(b-a)*0.45;
+      svg+=arrow('M'+a+' '+cy+' C'+(a+mid)+' '+cy+' '+(b-mid)+' '+y+' '+b+' '+y,b,y,active?hue:base,active?2.5:1.1,active?'':'3 3');
+      svg+=closed(xs[3],y,n,active);
+    }
+    route.setAttribute('viewBox','0 0 '+w+' '+h);
+    route.setAttribute('height',String(h));
+    route.setAttribute('aria-label',msg('箱1で札2、箱2で札3、箱3で札4を確認。4箱目は箱','Boxes 1, 2, 3 show 2, 3, 4. Continue to box ')+(plan===0?4:7));
+    route.innerHTML=svg;
+  }
+  
+function enumerate(){
+ const stats=[0,1,2].map(()=>({wins:0,gained:0,lost:0,success:Array(8).fill(0)}));
+ const cards=[0,1,2,3,4,5,6,7,8];
+ function test(){
+    let old=false;
+    for(let m=0;m<3;m++){
+      let s=0;
+      for(let j=1;j<=8;j++)if(outcome(cards,j,m)){s++;stats[m].success[j-1]++}
+      if(!m)old=s>=7;
+      if(s>=7)stats[m].wins++;
+      if(s>=7&&!old)stats[m].gained++;
+      if(s<7&&old)stats[m].lost++;
+    }
+ }
+ function perm(i){
+    if(i===8){test();return}
+    for(let j=i;j<=8;j++){
+      [cards[i],cards[j]]=[cards[j],cards[i]];
+      perm(i+1);
+      [cards[i],cards[j]]=[cards[j],cards[i]];
+    }
+ }
+ perm(1);return stats;
+}
+function compare(){
+ if(!$('more').open)return;
+ totals??=enumerate();
+ const cols=msg(['作戦','勝ち','新たな勝ち','失った勝ち'],['Plan','Wins','Gained','Lost']);
+ $('numbers').innerHTML='<table><thead><tr>'+cols.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+totals.map((v,i)=>'<tr class="'+(plan===i?'picked':'')+'"><th scope="row">'+names()[i]+'</th><td>'+v.wins.toLocaleString('en-US')+'</td><td>'+v.gained+'</td><td>'+v.lost+'</td></tr>').join('')+'</tbody></table>';
+ $('sumtext').textContent=msg('通常の巡回追跡と比べた勝ちの増減です。全配置をこの端末で数えると、どの作戦でも各人の成功は20,160回で、ちょうど半分です。全員で規則を使うと、7人以上が一緒に成功する配置が315通り増えます。全戦略での最適値は未確定です。','Gains and losses are relative to cycle following. Each person succeeds in exactly 20,160 of the 40,320 placements under every plan here. The full rule set adds 315 team wins without losing any old wins. The overall optimum is unknown.');
+}
+function refresh(){
+ document.documentElement.lang=en?'en':'ja';
+ document.title=msg('最後の1箱｜8人の囚人問題','The last box | Eight prisoners');
+ document.querySelector('main').style.setProperty('--active',plan?'var(--viz-series-2)':'var(--viz-series-1)');
+ root.lang=document.documentElement.lang;
+ $('lang').textContent=msg('English','日本語');
+ $('kicker').textContent=msg('8人の囚人問題　／　第8ラウンド','EIGHT PRISONERS   /   ROUND 8');
+ root.querySelector('h1').innerHTML=msg('<span>1番のあなたが、</span><span>最後に開ける箱は？</span>','You’re prisoner 1. Which box do you open last?');
+ root.querySelector('.lb-head div').textContent=msg('探す札は「1」。各自4箱まで。8人中7人以上が自分の札を見つければ勝ちです。','Find card 1. Each person can open four boxes. The team wins if at least seven find their own card.');
+ root.querySelector('.viz-controls').setAttribute('aria-label',msg('チームの作戦','Team strategy'));
+ buttons.forEach((b,i)=>{b.textContent=names()[i];b.setAttribute('aria-pressed',String(plan===i))});
+ $('lb-caption').textContent=msg(['全員が自分の番号の箱から始め、直前に見た札の番号をたどります。','1番が札2、3、4を見たときだけ、箱7へ進みます。ほかの人は通常どおりです。','全員が事前に決めた208本の規則を使います。自分の履歴に該当する規則があるときだけ4箱目を変えます。'],['Everyone starts at their own box, then follows the last card they saw.','Only prisoner 1 switches to box 7 after seeing 2, 3, 4. Everyone else follows the cards.','All eight use 208 pre-agreed rules. Each changes only their fourth choice when their own history matches a rule.'])[plan];
+ document.querySelectorAll('.lb-key span').forEach((el,i)=>el.textContent=msg(['箱4と箱7の中身','1番から8番までの成否','チーム'],['Cards in boxes 4 and 7','Prisoners 1 to 8','Team'])[i]);
+ const lines=[];
+ deals.forEach((d,i)=>{
+  const key=i?'B':'A',node=$(i?'lb-b':'lb-a'),r=d.slice(1).map((_,j)=>outcome(d,j+1,plan)),n=r.filter(Boolean).length;
+  const slips=msg('箱4に'+d[4]+'、箱7に'+d[7],'4 → '+d[4]+'  ·  7 → '+d[7]);
+        const people=r.map((v,j)=>'<span class="lb-person '+(v?'ok':'no')+'">'+(j+1)+'<svg viewBox="0 0 16 16"><path stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="'+(v?'M2 8L6 12L14 4':'M3 3L13 13M3 13L13 3')+'"/></svg></span>').join('');
+  node.setAttribute('aria-hidden','true');
+  const label=msg('配置','Deal ')+key;
+  const result=n+msg('人　',' / 8  ')+(n>=7?msg('勝ち','Win'):msg('負け','Loss'));
+  node.innerHTML='<div class="lb-deal"><b>'+label+'</b><span class="lb-slip">'+slips+'</span></div><div class="lb-people">'+people+'</div><div class="lb-score '+(n>=7?'ok':'no')+'">'+result+'</div>';
+  const miss=r.flatMap((v,j)=>v?[]:[j+1]);
+  lines.push(label+' '+slips+' '+result+(miss.length?msg('、失敗は',' Missed by ')+miss.join(', '):''));
+ });
+ $('lb-verbal').textContent=lines.join('. ');
+ $('why').textContent=msg(['AとBは箱4と箱7の中身だけが違います。Aでは1、2、3、4、7番の5人が同じ巡回に入り、4箱では自分の札に届きません。','Aでは1番が成功しても、まだ4人しか成功しません。Bでは1番が失敗しても、残る7人が成功するので勝てます。','Aでは1、2、3、4番が新たに成功し、失敗は7番だけ。Bでは失敗は1番だけ。どちらも7人が成功するので、チームは両方で勝ちます。'],['Only boxes 4 and 7 swap contents. In A, prisoners 1, 2, 3, 4 and 7 form a five-cycle, so four openings fall one short.','In A, rescuing prisoner 1 brings the count to only four. In B, prisoner 1 can miss and the other seven still win.','In A, prisoners 1, 2, 3 and 4 now succeed. Only prisoner 7 misses. In B, only prisoner 1 misses. Seven succeed in both.'])[plan];
+ $('toggle').textContent=msg('全40,320通りで3つの作戦を比べる','Compare all three plans over all 40,320 placements');
+ $('source').textContent=msg('第8ラウンドの3スター構成　規則表','Round 8 · Three-star construction · Rule table');
+ draw();compare();
+}
+buttons.forEach((b,i)=>b.onclick=()=>{plan=i;refresh()});
+$('more').ontoggle=compare;
+$('lang').onclick=()=>{en=!en;refresh()};
+new ResizeObserver(draw).observe(root);
+refresh();
+
+</script>
+</body>
+</html>

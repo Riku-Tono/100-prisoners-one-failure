@@ -1,10 +1,10 @@
 # The 100 Prisoners Problem with One Allowed Failure
 
-[日本語](ja/README.md) · [English results by round](START_HERE.en.md) · [Round 9 ZIP](zip/100-prisoners-one-failure_round9_2026-12-30.zip) · [Earlier ZIP · v1.1.0](zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [v1.1.0 release notes](https://github.com/Riku-Tono/100-prisoners-one-failure/releases/tag/v1.1.0) · [SHA-256](zip/SHA256SUMS.txt)
+[日本語](ja/README.md) · [Illustrated example](#which-box-should-prisoner-1-open-last) · [English results by round](START_HERE.en.md) · [Round 9 ZIP](zip/100-prisoners-one-failure_round9_2026-12-30.zip) · [Through post-Round 8 · v1.1.1](zip/100-prisoners-one-failure_complete_v1.1.1.zip) · [Previous release notes · v1.1.0](https://github.com/Riku-Tono/100-prisoners-one-failure/releases/tag/v1.1.0) · [SHA-256](zip/SHA256SUMS.txt)
 
 **[Round 9 through 9-5](docs/round9.en.md) · 30 December 2026.** For ten prisoners, two 588-word strategies each win **1,300,032 of 3,628,800 placements** (35.825397%). Both preserve every cycle-following win and add 14,112. With a common anchor, the maximum code size lies between **588 and 600**. Whether 592 words are possible with order-eight symmetry remains open.
 
-The [Round 9 ZIP](zip/100-prisoners-one-failure_round9_2026-12-30.zip) runs on its own. The [v1.1.0 archive](zip/100-prisoners-one-failure_complete_v1.1.0.zip) covers [Rounds 1–5 and 5-1](docs/rounds-1-5.en.md), [Rounds 6–7](docs/rounds-6-7.en.md), [Round 8](docs/round8-update.en.md) and the [follow-up through 18 October](docs/post-round8-results.en.md). Numbered notes on this page refer to files in v1.1.0.
+The [Round 9 ZIP](zip/100-prisoners-one-failure_round9_2026-12-30.zip) runs on its own. The [v1.1.1 archive](zip/100-prisoners-one-failure_complete_v1.1.1.zip) covers [Rounds 1–5 and 5-1](docs/rounds-1-5.en.md), [Rounds 6–7](docs/rounds-6-7.en.md), [Round 8](docs/round8-update.en.md) and the [follow-up through 18 October](docs/post-round8-results.en.md). Numbered notes on this page refer to files in v1.1.1.
 
 This project records a research relay involving ChatGPT, Claude, Codex and Perplexity. It distinguishes proofs, explicit constructions, finite checks, restricted searches and open questions.
 
@@ -25,6 +25,22 @@ P_{\mathrm{CF}}=1-\sum_{k=m+1}^{2m}\frac1k.
 $$
 
 For 100 prisoners opening at most 50 boxes each, this is $0.3118278206898048\ldots$, approximately **31.182782%**. The often quoted **30.6853%** is the limiting value as the number of prisoners grows, rather than the finite 100-person value.
+
+## Which box should prisoner 1 open last?
+
+Eight prisoners can open four boxes each. Seven must find their own cards. Prisoner 1 sees **2 → 3 → 4** in boxes 1, 2 and 3. Cycle following sends them to box 4. One of the 208 pre-agreed rules sends them to box 7 instead.
+
+| Cards in boxes 1 through 8 | Follow the cards | Only #1 switches | All use their rules |
+|---|---:|---:|---:|
+| A · 2 3 4 **7** 5 6 **1** 8 | 3 succeed · loss | 4 · loss | **7 · win** |
+| B · 2 3 4 **1** 5 6 **7** 8 | 8 succeed · win | 7 · win | **7 · win** |
+
+Only boxes 4 and 7 differ. In A, prisoners 1, 2, 3 and 4 gain a success together. In B, prisoner 1 misses, but the other seven still win. In both placements each person acts only on their own observations.
+
+Across all 40,320 placements, **each person still succeeds exactly half the time**. What changes is who succeeds together. The Round 8 three-star construction keeps all 14,736 cycle-following wins and adds 315.
+
+[Try the three strategies](docs/last-box.html) · [View the diagram in Japanese](docs/last-box.svg)  
+Extract the complete ZIP, open `docs/last-box.html` in a browser and select **English**. You can check all 40,320 placements offline.
 
 ## General constructions
 
@@ -233,7 +249,7 @@ A word of five different labels specifies a 6-cycle through a fixed anchor. A co
 
 **588 is optimal under an order-12 subgroup of symbol permutations.** For order eight the possible maxima are 584, 592 and 600. The [search table](docs/round9/status.tsv) records 950 exclusions among 10,687 positional branches. All 2,679 original cases still have open branches. See the [derivation, evidence and verification commands](docs/round9.en.md).
 
-## Reproduce the earlier constructions in v1.1.0
+## Reproduce the earlier constructions in v1.1.1
 
 From the extracted project root, run Python 3 with its standard library:
 
@@ -267,7 +283,7 @@ The auditor[^file25] reads certificate data from the ZIP without executing its s
 
 Related literature includes [Curtin and Warshauer, *The Locker Puzzle*](https://www.cl.cam.ac.uk/~gw104/Locker_Puzzle.pdf), which treats the classical all-success objective, and [Lodato, Shekatkar, and Wong, *On partial information retrieval: the unconstrained 100 prisoner problem*](https://arxiv.org/abs/2012.13484), which studies success thresholds. These references provide context; they are not cited as proofs of optimality or novelty for the constructions in this repository.
 
-See the [English results by round](START_HERE.en.md) for the archived reports, verification commands and limits of each claim. The v1.1.0 archive preserves the earlier documents under `results/` and `repro/`. The Round 9 archive contains its own reports and checks. Historical conversation logs are outside this distribution.
+See the [English results by round](START_HERE.en.md) for the archived reports, verification commands and limits of each claim. The v1.1.1 archive preserves the earlier documents under `results/` and `repro/`. The Round 9 archive contains its own reports and checks. Historical conversation logs are outside this distribution.
 
 
 [^file1]: `results/1巡回追跡法を厳密に超える戦略/Claude版/巡回追跡を超える戦略_整形済み.md`

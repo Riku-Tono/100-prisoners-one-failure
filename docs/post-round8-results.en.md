@@ -1,6 +1,6 @@
 # After Round 8 — two ways to win 15,051 placements
 
-[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [SHA-256](../zip/SHA256SUMS.txt)
+[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.1.zip) · [SHA-256](../zip/SHA256SUMS.txt)
 
 Use the extracted complete ZIP for all commands. Numbered notes give file paths inside that ZIP.
 

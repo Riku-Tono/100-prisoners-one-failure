@@ -1,6 +1,6 @@
 # Recovered sources and claim map, 2026-10-18
 
-[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [SHA-256](../zip/SHA256SUMS.txt)
+[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.1.zip) · [SHA-256](../zip/SHA256SUMS.txt)
 
 Use the extracted complete ZIP for all commands. Numbered notes give file paths inside that ZIP.
 
@@ -13,7 +13,7 @@ of that investigation.
 ## Original distribution and historical logs
 
 The October 2026 research combined the Round 7 base and Round 8 update.
-See the v1.1.0 package checksums[^file1] and the
+See the v1.1.1 package checksums[^file1] and the
 original archive hashes[^file2]. The complete
 ZIP includes the earlier research with the later documentation and audit records.
 This public edition does not distribute a separate `log/` directory or the
@@ -39,12 +39,14 @@ source conversations and handoff files remain historical text.
 
 ## Post-Round 8 preserved evidence
 
-Original source bytes are retained under repro/post-round8/work/. The
+This edition stores the research files with portable paths under repro/post-round8/work/. The
 post-round8-source-manifest.json lists their paths, sizes, and SHA-256 values.
 It includes code, explicit certificates, finite input sets, completed result
 records, and relevant historical UNKNOWN logs. A small external/ subtree
 recovers earlier Claude exchange files and positive controls found elsewhere;
-post-round8-external-sources.json records their original paths and hashes.
+post-round8-external-sources.json records their packaged paths and hashes.
+
+A historical audit script, `general_law_checksum_audit_20261018.py`, also needs a separate README that was never distributed. Its expected digest and location (`repro/post-round8/external/historical-readme.md`) are documented in the source map inside the complete package. The supported verification commands do not need that file.
 
 Very large unresolved full-star expansion data, caches, platform executables,
 and scratch batch fragments were omitted. The Linux C completion executable is

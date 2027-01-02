@@ -1,10 +1,10 @@
 # Post-Round 8 reproduction and evidence boundaries
 
-[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [SHA-256](../zip/SHA256SUMS.txt)
+[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.1.zip) · [SHA-256](../zip/SHA256SUMS.txt)
 
 Use the extracted complete ZIP for all commands. Numbered notes give file paths inside that ZIP.
 
-Use the complete v1.1.0 package. It includes the earlier results and the
+Use the complete v1.1.1 package. It includes the earlier results and the
 sources for the 18 October checks. The research cutoff is 18 October 2026.
 [Current instructions](../START_HERE.en.md) · [Japanese instructions](../START_HERE.ja.md)
 
@@ -74,8 +74,8 @@ produced by the versions recorded in their logs; rerunning a finite time-limited
 model can return UNKNOWN on another machine. Only completed INFEASIBLE results
 support that stage's exclusion. A timeout does not inherit the old conclusion.
 
-The raw archive is a research record. Some older exploratory scripts retain
-absolute path hints and were not standalone entry points. Use the supported
+The raw archive is a research record. Some older exploratory scripts required
+additional inputs or local dependencies. Use the supported
 runners, which copy the inputs, connect local dependencies, and isolate outputs.
 The supplemental external/ directory preserves recovered small earlier exchange
 files and controls, with its own provenance list. It is not an installed package.

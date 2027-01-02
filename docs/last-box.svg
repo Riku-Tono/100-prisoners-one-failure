@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-labelledby="title desc" lang="ja">
+<title id="title">失敗を1人まで許すと、何が変わる？</title>
+<desc id="desc">8人が各4箱まで開け、7人以上の成功で勝つ。1番の人は箱1、2、3で札2、3、4を見た。巡回追跡なら続いて箱4、第8ラウンドの規則なら箱7を開ける。配置Aは箱順に2、3、4、7、5、6、1、8。配置Bは箱4と7の中身を交換したもの。全員が各自の規則を使うと、Aは3人成功から7人成功になり、Bは8人成功から7人成功になっても勝ちが残る。第8ラウンドの3スター構成による2例。</desc>
+<style>text{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Meiryo",sans-serif;font-variant-numeric:tabular-nums}.digit{font-family:Arial,"Liberation Sans",sans-serif}path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1120" height="548" fill="#fff"/>
+
+<text x="40" y="59" font-size="34" fill="#172f3b" font-weight="700" text-anchor="start" class="">失敗を1人まで許すと、何が変わる？</text>
+<text x="1078" y="56" font-size="21" fill="#506371" font-weight="600" text-anchor="end" class="">8人版　各自4箱まで・7人以上で勝ち</text>
+<path d="M40 85H1080" fill="none" stroke="#c8d3d6" stroke-width="1.4"/>
+<text x="40" y="164" font-size="23" fill="#172f3b" font-weight="700" text-anchor="start" class="">1番の人が</text>
+<text x="40" y="198" font-size="23" fill="#172f3b" font-weight="700" text-anchor="start" class="">札1を探す</text>
+<g transform="translate(229 177)">
+<path d="M-41 -8 L-26 -23 H42 V19 L26 34 H-41Z" fill="#edf1f3" stroke="#506371" stroke-width="1.7"/>
+<path d="M-41 -8 H26 L42 -23 H-26Z" fill="#cedbdf" stroke="#506371" stroke-width="1.7"/>
+<rect x="-23" y="-58" width="46" height="56" rx="4" fill="#ecf3fc" stroke="#22548b" stroke-width="1.8"/>
+<text x="0" y="-21" font-size="33" fill="#22548b" font-weight="650" text-anchor="middle" class="digit">2</text>
+<path d="M-41 -8H26V34H-41Z" fill="#ffffff" stroke="#506371" stroke-width="1.7"/>
+<path d="M26 -8L42 -23V19L26 34Z" fill="#e7eef1" stroke="#506371" stroke-width="1.7"/>
+<rect x="-20" y="2" width="26" height="6" rx="2" fill="#e7eef1" stroke="#506371" stroke-width="1.4"/>
+<text x="0" y="65" font-size="21" fill="#172f3b" font-weight="600" text-anchor="middle" class="">箱1</text>
+</g>
+<path d="M282 178h35 M309 171l8 7 -8 7" fill="none" stroke="#506371" stroke-width="2.4"/>
+<g transform="translate(370 177)">
+<path d="M-41 -8 L-26 -23 H42 V19 L26 34 H-41Z" fill="#edf1f3" stroke="#506371" stroke-width="1.7"/>
+<path d="M-41 -8 H26 L42 -23 H-26Z" fill="#cedbdf" stroke="#506371" stroke-width="1.7"/>
+<rect x="-23" y="-58" width="46" height="56" rx="4" fill="#ecf3fc" stroke="#22548b" stroke-width="1.8"/>
+<text x="0" y="-21" font-size="33" fill="#22548b" font-weight="650" text-anchor="middle" class="digit">3</text>
+<path d="M-41 -8H26V34H-41Z" fill="#ffffff" stroke="#506371" stroke-width="1.7"/>
+<path d="M26 -8L42 -23V19L26 34Z" fill="#e7eef1" stroke="#506371" stroke-width="1.7"/>
+<rect x="-20" y="2" width="26" height="6" rx="2" fill="#e7eef1" stroke="#506371" stroke-width="1.4"/>
+<text x="0" y="65" font-size="21" fill="#172f3b" font-weight="600" text-anchor="middle" class="">箱2</text>
+</g>
+<path d="M423 178h35 M450 171l8 7 -8 7" fill="none" stroke="#506371" stroke-width="2.4"/>
+<g transform="translate(511 177)">
+<path d="M-41 -8 L-26 -23 H42 V19 L26 34 H-41Z" fill="#edf1f3" stroke="#506371" stroke-width="1.7"/>
+<path d="M-41 -8 H26 L42 -23 H-26Z" fill="#cedbdf" stroke="#506371" stroke-width="1.7"/>
+<rect x="-23" y="-58" width="46" height="56" rx="4" fill="#ecf3fc" stroke="#22548b" stroke-width="1.8"/>
+<text x="0" y="-21" font-size="33" fill="#22548b" font-weight="650" text-anchor="middle" class="digit">4</text>
+<path d="M-41 -8H26V34H-41Z" fill="#ffffff" stroke="#506371" stroke-width="1.7"/>
+<path d="M26 -8L42 -23V19L26 34Z" fill="#e7eef1" stroke="#506371" stroke-width="1.7"/>
+<rect x="-20" y="2" width="26" height="6" rx="2" fill="#e7eef1" stroke="#506371" stroke-width="1.4"/>
+<text x="0" y="65" font-size="21" fill="#172f3b" font-weight="600" text-anchor="middle" class="">箱3</text>
+</g>
+<path d="M568 178C610 178 607 144 658 144 M650 137l8 7 -8 7" fill="none" stroke="#22548b" stroke-width="2.4"/>
+<path d="M568 178C610 178 607 213 658 213 M650 206l8 7 -8 7" fill="none" stroke="#006655" stroke-width="2.4"/>
+<rect x="675" y="119" width="88" height="50" rx="6" fill="#eaf2fd" stroke="none" stroke-width="1"/>
+<text x="719" y="153" font-size="26" fill="#22548b" font-weight="700" text-anchor="middle" class="">箱4</text>
+<text x="786" y="151" font-size="21" fill="#22548b" font-weight="650" text-anchor="start" class="">直前に見た札の番号を追う</text>
+<rect x="675" y="188" width="88" height="50" rx="6" fill="#e3f4ee" stroke="none" stroke-width="1"/>
+<text x="719" y="222" font-size="26" fill="#006655" font-weight="700" text-anchor="middle" class="">箱7</text>
+<text x="786" y="220" font-size="21" fill="#006655" font-weight="650" text-anchor="start" class="">事前に決めた例外規則を使う</text>
+<path d="M40 274H1080" fill="none" stroke="#c8d3d6" stroke-width="1.4"/>
+<text x="40" y="315" font-size="19" fill="#506371" font-weight="600" text-anchor="start" class="">箱番号</text>
+<text x="149" y="315" font-size="21" fill="#506371" font-weight="650" text-anchor="middle" class="digit">1</text>
+<text x="200" y="315" font-size="21" fill="#506371" font-weight="650" text-anchor="middle" class="digit">2</text>
+<text x="251" y="315" font-size="21" fill="#506371" font-weight="650" text-anchor="middle" class="digit">3</text>
+<text x="302" y="315" font-size="21" fill="#22548b" font-weight="650" text-anchor="middle" class="digit">4</text>
+<text x="353" y="315" font-size="21" fill="#506371" font-weight="650" text-anchor="middle" class="digit">5</text>
+<text x="404" y="315" font-size="21" fill="#506371" font-weight="650" text-anchor="middle" class="digit">6</text>
+<text x="455" y="315" font-size="21" fill="#006655" font-weight="650" text-anchor="middle" class="digit">7</text>
+<text x="506" y="315" font-size="21" fill="#506371" font-weight="650" text-anchor="middle" class="digit">8</text>
+<text x="672" y="315" font-size="21" fill="#22548b" font-weight="700" text-anchor="middle" class="">巡回追跡</text>
+<text x="945" y="315" font-size="21" fill="#006655" font-weight="700" text-anchor="middle" class="">全員が各自の規則を使用</text>
+<text x="40" y="371" font-size="22" fill="#172f3b" font-weight="700" text-anchor="start" class="">配置A</text>
+<rect x="128" y="337" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="149" y="371" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">2</text>
+<rect x="179" y="337" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="200" y="371" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">3</text>
+<rect x="230" y="337" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="251" y="371" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">4</text>
+<rect x="281" y="337" width="42" height="50" rx="5" fill="#eaf2fd" stroke="#22548b" stroke-width="1.7"/>
+<text x="302" y="371" font-size="26" fill="#22548b" font-weight="700" text-anchor="middle" class="digit">7</text>
+<rect x="332" y="337" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="353" y="371" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">5</text>
+<rect x="383" y="337" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="404" y="371" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">6</text>
+<rect x="434" y="337" width="42" height="50" rx="5" fill="#e3f4ee" stroke="#006655" stroke-width="1.7"/>
+<text x="455" y="371" font-size="26" fill="#006655" font-weight="700" text-anchor="middle" class="digit">1</text>
+<rect x="485" y="337" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="506" y="371" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">8</text>
+<text x="572" y="370" font-size="25" fill="#172f3b" font-weight="700" text-anchor="start" class="">3人成功</text>
+<text x="690" y="370" font-size="25" fill="#a43e26" font-weight="700" text-anchor="start" class="">負け</text>
+<text x="849" y="370" font-size="25" fill="#172f3b" font-weight="700" text-anchor="start" class="">7人成功</text>
+<text x="967" y="370" font-size="25" fill="#006655" font-weight="700" text-anchor="start" class="">勝ち</text>
+<path d="M766 362h47 M805 355l8 7 -8 7" fill="none" stroke="#506371" stroke-width="2.4"/>
+<text x="40" y="447" font-size="22" fill="#172f3b" font-weight="700" text-anchor="start" class="">配置B</text>
+<rect x="128" y="413" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="149" y="447" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">2</text>
+<rect x="179" y="413" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="200" y="447" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">3</text>
+<rect x="230" y="413" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="251" y="447" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">4</text>
+<rect x="281" y="413" width="42" height="50" rx="5" fill="#eaf2fd" stroke="#22548b" stroke-width="1.7"/>
+<text x="302" y="447" font-size="26" fill="#22548b" font-weight="700" text-anchor="middle" class="digit">1</text>
+<rect x="332" y="413" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="353" y="447" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">5</text>
+<rect x="383" y="413" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="404" y="447" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">6</text>
+<rect x="434" y="413" width="42" height="50" rx="5" fill="#e3f4ee" stroke="#006655" stroke-width="1.7"/>
+<text x="455" y="447" font-size="26" fill="#006655" font-weight="700" text-anchor="middle" class="digit">7</text>
+<rect x="485" y="413" width="42" height="50" rx="5" fill="#f2f5f6" stroke="none" stroke-width="1.7"/>
+<text x="506" y="447" font-size="26" fill="#172f3b" font-weight="500" text-anchor="middle" class="digit">8</text>
+<text x="572" y="446" font-size="25" fill="#172f3b" font-weight="700" text-anchor="start" class="">8人成功</text>
+<text x="690" y="446" font-size="25" fill="#006655" font-weight="700" text-anchor="start" class="">勝ち</text>
+<text x="849" y="446" font-size="25" fill="#172f3b" font-weight="700" text-anchor="start" class="">7人成功</text>
+<text x="967" y="446" font-size="25" fill="#006655" font-weight="700" text-anchor="start" class="">勝ち</text>
+<path d="M766 438h47 M805 431l8 7 -8 7" fill="none" stroke="#506371" stroke-width="2.4"/>
+<path d="M40 485H1080" fill="none" stroke="#c8d3d6" stroke-width="1.4"/>
+<text x="40" y="525" font-size="21" fill="#172f3b" font-weight="550" text-anchor="start" class="">箱4と箱7の中身だけが違う。変更後、配置Aでは7番だけ、配置Bでは1番だけが失敗する。</text>
+</svg>

@@ -1,4 +1,4 @@
-38279183f16d24a286789dde4c3078f0022dce782c3f25ed07e788693900c5c2  100-prisoners-one-failure_complete_v1.1.0.zip
-a7629fccd45666129b73874199cf3c5bc313788b5537d16020a3f9d16a41702d  100-prisoners-one-failure_round7_v1.1.0.zip
-30cc8b5bedc59961450f1897978f7adf0525d5dc82dc4c9128c11af0b727461d  100-prisoners-one-failure_round8_update_v1.1.0.zip
+202e5e7b2c9d61464b6e323878d9a08218a23669e9ae57b64c3b01b56116ce80  100-prisoners-one-failure_complete_v1.1.1.zip
+8d8d83112bc96cc718f6e34ae2529d4fc7038d4f4b3555b532ac181e6f578de3  100-prisoners-one-failure_round7_v1.1.1.zip
+da9abe9f5304b27bdba5159e4c55584eb4a1a2888e9ca9caab116f4c0a66a8b8  100-prisoners-one-failure_round8_update_v1.1.1.zip
 357f52256e88c03ac9d404f237842b5ecaa5e94a40d0c16dbf3ce3e2f76fc9a1  100-prisoners-one-failure_round9_2026-12-30.zip

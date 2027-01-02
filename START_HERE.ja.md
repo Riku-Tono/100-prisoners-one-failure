@@ -18,7 +18,7 @@ python -X utf8 -B check.py
 
 ## 第8ラウンドとその後の進展　2026年10月18日まで
 
-[v1.1.0 完全版ZIP](zip/100-prisoners-one-failure_complete_v1.1.0.zip) はRound 9とは別の場所に展開します。第7ラウンド版や第8ラウンド差分を重ねる必要はありません。
+[v1.1.1 完全版ZIP](zip/100-prisoners-one-failure_complete_v1.1.1.zip) はRound 9とは別の場所に展開します。第7ラウンド版や第8ラウンド差分を重ねる必要はありません。
 
 [各ラウンドの成果と検証コマンドを英語で読む](START_HERE.en.md) · [日本語の研究概要を読む](ja/README.md)
 
@@ -35,3 +35,7 @@ python -X utf8 -B repro/check_integrity.py
 ~~~
 
 最初と最後に `FILE HASHES PASS` と表示されます。今回の実行結果は `recheck/` に出力されます。同梱の `verification/` は研究当時の検証記録です。個別の研究コードは入力ファイルの近くに書き込む場合があるため、作業用コピーで実行してください。
+
+## 修正版の変更点
+
+v1.1.1では、完全版の日本語READMEと報告書のリンクを修正し、配布対象に含まれない会話ログの扱いを明記しました。PC固有のパスを整理し、各ZIPと同梱ファイルの照合情報を更新しました。第9ラウンドのZIPは従来と同じです。

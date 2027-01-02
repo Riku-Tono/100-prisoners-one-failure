@@ -1,6 +1,6 @@
 # Reproducing the saved constructions
 
-[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [SHA-256](../zip/SHA256SUMS.txt)
+[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.1.zip) · [SHA-256](../zip/SHA256SUMS.txt)
 
 Use the extracted complete ZIP for all commands. Numbered notes give file paths inside that ZIP.
 
@@ -101,7 +101,7 @@ The archived search report records approximately 213,000 evaluated states and no
 
 ## Integrity and archive layout
 
-See [the v1.1.0 instructions](../START_HERE.en.md) and current inventory[^file13]. The distribution includes the original Japanese materials. Historical conversation logs are excluded. The main runners keep the distributed files unchanged. Use a separate working copy for individual checks or searches.
+See [the v1.1.1 instructions](../START_HERE.en.md) and current inventory[^file13]. The distribution includes the original Japanese materials. Historical conversation logs are excluded. The main runners keep the distributed files unchanged. Use a separate working copy for individual checks or searches.
 
 
 [^file1]: `verification/round8/current_checks.json`

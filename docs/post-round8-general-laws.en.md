@@ -1,6 +1,6 @@
 # General one-failure mechanisms and a final-box upper bound
 
-[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.0.zip) · [SHA-256](../zip/SHA256SUMS.txt)
+[Overview](../README.md) · [Round index](../START_HERE.en.md) · [Complete ZIP](../zip/100-prisoners-one-failure_complete_v1.1.1.zip) · [SHA-256](../zip/SHA256SUMS.txt)
 
 Use the extracted complete ZIP for all commands. Numbered notes give file paths inside that ZIP.
 
